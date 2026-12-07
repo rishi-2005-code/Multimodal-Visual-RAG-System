@@ -64,3 +64,7 @@ jupyter notebook Build_Multimodal_RAG_NovaCore.ipynb
 ```
 
 Follow the numbered sections in the notebook to parse the sample `NovaCore_Multimodal_Company_Report_2026.pdf`, generate embeddings, create your Pinecone index, and run multimodal visual queries.
+
+### Safe index reuse
+
+The notebook now uses report-content namespaces and stable document IDs instead of clearing the shared namespace. Exact reruns with the same ordered extracted documents upsert the same IDs; changed extraction output may leave old vectors in that report namespace, so use a new namespace or explicitly manage obsolete vectors if extraction changes. Existing incompatible indexes are rejected; readiness polling is bounded. Run offline helper tests with `python -m unittest discover -s tests -v`. Modified notebook cells have their stale outputs cleared; other historical outputs are retained and are not evidence of a new execution.
