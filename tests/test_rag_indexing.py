@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from rag_indexing import report_namespace, document_ids
+from rag_indexing import report_namespace, document_ids, extraction_namespace
 
 class IndexingTests(unittest.TestCase):
     def test_content_namespace(self):
@@ -18,3 +18,10 @@ class IndexingTests(unittest.TestCase):
         self.assertEqual(document_ids([a]),document_ids([b]))
         self.assertEqual(len(set(document_ids([a,a]))),2)
         self.assertNotEqual(document_ids([a]),document_ids([SimpleNamespace(page_content="other",metadata=a.metadata)]))
+    def test_extraction_namespace_tracks_model_and_content(self):
+        base="report-demo"
+        first=extraction_namespace(base,["a","b"],"model-a")
+        self.assertEqual(first,extraction_namespace(base,iter(["a","b"]),"model-a"))
+        self.assertNotEqual(first,extraction_namespace(base,["a"],"model-a"))
+        self.assertNotEqual(first,extraction_namespace(base,["a","b"],"model-b"))
+        self.assertNotEqual(first,extraction_namespace(base,["b","a"],"model-a"))
