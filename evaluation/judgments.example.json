@@ -1,0 +1,8 @@
+{
+  "description": "Synthetic fixture demonstrating the evaluation format; not human labels for the real report.",
+  "cases": [
+    {"query": "Where is the fictional quarterly revenue chart?", "relevant": ["report:page:3"], "ranked": ["report:page:2", "report:page:3"]},
+    {"query": "Find fictional device specifications in the table and caption.", "relevant": ["report:page:5", "report:page:6"], "ranked": ["report:page:5", "report:page:1", "report:page:6"]},
+    {"query": "Find the fictional maintenance diagram.", "relevant": ["report:page:8"], "ranked": []}
+  ]
+}
